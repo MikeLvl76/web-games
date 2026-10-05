@@ -14,18 +14,22 @@ export class Enemy {
 
   constructor(p: p5, radius: number, target: Tower) {
     this.p = p;
+    this.x = 0;
+    this.y = 0;
+    this.dx = 0;
+    this.dy = 0;
     this.radius = radius;
-    const { x, y } = this.getPositionOutside(p.width, p.height);
-    this.x = x;
-    this.y = y;
     this.target = target;
-    const angle = Math.atan2(target.y - this.y, target.x - this.x);
-    this.dx = Math.cos(angle);
-    this.dy = Math.sin(angle);
-    this.speed = 0.025;
+    this.speed = 25;
   }
 
-  getPositionOutside(width: number, height: number) {
+  setDirection() {
+    const angle = Math.atan2(this.target.y - this.y, this.target.x - this.x);
+    this.dx = Math.cos(angle);
+    this.dy = Math.sin(angle);
+  }
+
+  setPositionOutside(width: number, height: number) {
     const side = this.p.floor(this.p.random(4));
 
     let x: number;
@@ -45,7 +49,7 @@ export class Enemy {
       y = height + this.radius;
     }
 
-    return { x, y };
+    this.setPosition(x, y);
   }
 
   setPosition(x: number, y: number) {
@@ -54,9 +58,9 @@ export class Enemy {
   }
 
   move() {
-    const delta = this.speed * this.p.deltaTime;
+    const distance = this.speed * (this.p.deltaTime / 1000);
 
-    this.setPosition(this.x + this.dx * delta, this.y + this.dy * delta);
+    this.setPosition(this.x + this.dx * distance, this.y + this.dy * distance);
   }
 
   hitTarget() {

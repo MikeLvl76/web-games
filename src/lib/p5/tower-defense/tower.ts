@@ -9,6 +9,8 @@ export class Tower {
   bullets: Bullet[];
   firerate: number;
   lastShot: number;
+  bulletsFired: number;
+  private MIN_DELAY = 25;
 
   constructor(p: p5, radius: number) {
     this.p = p;
@@ -18,6 +20,14 @@ export class Tower {
     this.bullets = [];
     this.firerate = 150; // delay in ms between shots
     this.lastShot = 0;
+    this.bulletsFired = 0;
+  }
+
+  increaseFireRate() {
+    this.firerate = Math.max(
+      this.firerate - Math.floor(this.firerate * 0.1),
+      this.MIN_DELAY,
+    );
   }
 
   fire() {
@@ -30,6 +40,8 @@ export class Tower {
     this.bullets.push(
       new Bullet(this.p, this.x, this.y, 10, this.p.mouseX, this.p.mouseY),
     );
+
+    this.bulletsFired++;
   }
 
   manage() {

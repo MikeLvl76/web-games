@@ -39,7 +39,7 @@ const Selectors = memo(({ _selectors }: { _selectors: Props["selectors"] }) => {
               value={items[0].value}
               className="hover:cursor-pointer focus:outline-none focus:border-none bg-none outline-none border-none"
             >
-              <SelectValue placeholder="Select color" />
+              <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent className="bg-white/30 outline-none border-none">
               {items.map(({ value, text }) => (

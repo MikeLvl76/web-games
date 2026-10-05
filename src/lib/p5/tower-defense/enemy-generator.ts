@@ -9,6 +9,7 @@ export class EnemyGenerator {
   displayCount: number;
   target: Tower;
   enemies: Enemy[];
+  killed: number;
 
   constructor(
     p: p5,
@@ -20,7 +21,13 @@ export class EnemyGenerator {
     this.count = count;
     this.displayCount = displayCount;
     this.target = target;
-    this.enemies = Array(displayCount).fill(new Enemy(p, 20, target));
+    this.enemies = Array.from({ length: displayCount }, (_, k) => {
+      const enemy = new Enemy(p, 20, target);
+      enemy.setPositionOutside(p.width, p.height);
+      enemy.setDirection();
+      return enemy;
+    });
+    this.killed = 0;
   }
 
   generate() {
@@ -34,20 +41,35 @@ export class EnemyGenerator {
         }
       }
       for (let i = 0; i < range; i++) {
-        this.enemies.push(new Enemy(this.p, 20, this.target));
+        const enemy = new Enemy(this.p, 20, this.target);
+        enemy.setPositionOutside(this.p.width, this.p.height);
+        enemy.setDirection();
+        this.enemies.push(enemy);
       }
     }
   }
 
-  manage(bullets: Bullet[]) {
+  increaseSpeed() {
+    for (const enemy of this.enemies) {
+      enemy.speed += Math.floor(enemy.speed * 0.05);
+    }
+  }
+
+  manage(bullets: Bullet[], onTargetHit: () => void) {
     for (let index = 0; index < this.enemies.length; index++) {
       const enemy = this.enemies[index];
 
       enemy.move();
       enemy.draw();
 
-      if (enemy.hitTarget() || enemy.hitBy(bullets)) {
+      if (enemy.hitTarget()) {
         this.enemies.splice(index, 1);
+        onTargetHit();
+      }
+
+      if (enemy.hitBy(bullets)) {
+        this.enemies.splice(index, 1);
+        this.killed++;
       }
     }
   }

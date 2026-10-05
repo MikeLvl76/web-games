@@ -17,42 +17,47 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 type Props = {
   enableTime: boolean;
+  enemyCount: "unlimited" | number;
 };
 
-export default function TowerDefenseGame({ enableTime }: Props) {
+export default function TowerDefenseGame({ enableTime, enemyCount }: Props) {
   const [refresh, setRefresh] = useState(0);
   const [timer, setTimer] = useState<{ value: number; text: string }>({
     value: 0,
     text: stringifyTime(0),
   });
   const [gameOver, setGameOver] = useState(false);
-  const timeRef = useRef(0);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const scoreRef = useRef(0);
+  const dataRef = useRef<{
+    time: number;
+    interval: NodeJS.Timeout | null;
+    score: number;
+    fired: number;
+    fireRate: number;
+    killed: number;
+  }>({ time: 0, interval: null, score: 0, fireRate: 0, fired: 0, killed: 0 });
 
   useEffect(() => {
     if (!enableTime) return;
 
-    timeRef.current = timer.value;
+    dataRef.current.time = timer.value;
   }, [enableTime, timer]);
 
   useEffect(() => {
     if (gameOver || !enableTime) return;
 
-    if (intervalRef.current) clearInterval(intervalRef.current);
+    if (dataRef.current.interval) clearInterval(dataRef.current.interval);
 
-    intervalRef.current = setInterval(() => {
+    dataRef.current.interval = setInterval(() => {
       setTimer((prev) => ({
         value: prev.value + 1,
         text: stringifyTime(prev.value + 1),
       }));
     }, 1000);
 
-    return () => clearInterval(intervalRef.current!);
+    return () => clearInterval(dataRef.current.interval!);
   }, [enableTime, gameOver]);
 
   const sketch = useCallback((p: p5) => {
-    let score: number;
     let tower: Tower | null;
     let generator: EnemyGenerator | null;
 
@@ -64,25 +69,45 @@ export default function TowerDefenseGame({ enableTime }: Props) {
       );
       p.background(0);
       p.frameRate(60);
-      score = 0;
       tower = new Tower(p, 80);
-      generator = new EnemyGenerator(p, "unlimited", 50, tower);
+      generator = new EnemyGenerator(p, enemyCount, 50, tower);
     };
 
     p.draw = () => {
       p.background(0);
 
       if (!tower || !generator) return;
+
+      if (dataRef.current.score > 0 && dataRef.current.score % 750 === 0) {
+        tower.increaseFireRate();
+      }
+
+      if (dataRef.current.killed > 0 && dataRef.current.killed % 1000 === 0) {
+        generator.increaseSpeed();
+      }
+
       tower.fire();
+      dataRef.current.fireRate = tower.firerate;
+      dataRef.current.fired = tower.bulletsFired;
       tower.manage();
       tower.draw();
 
-      generator.manage(tower.bullets);
+      dataRef.current.killed = generator.killed;
       generator.generate();
+      generator.manage(tower.bullets, () => {
+        p.noLoop();
+        setGameOver(true);
+        p.background(0);
+        p.fill(127, 0, 0);
+        p.textAlign(p.CENTER);
+        p.textSize(32);
+        p.text("Game over", p.width / 2, p.height / 2);
+      });
 
-      p.fill(255);
-      p.textSize(16);
-      p.text(`Enemies: ${generator.enemies.length}`, p.width / 2, 20);
+      dataRef.current.score = Math.floor(
+        (generator.killed * generator.killed) /
+          ((tower.bulletsFired + dataRef.current.time) / 2 + 1),
+      );
     };
   }, []);
 
@@ -109,7 +134,11 @@ export default function TowerDefenseGame({ enableTime }: Props) {
               iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
-                  `Score: ${scoreRef.current}`,
+                  `Score: ${dataRef.current.score}`,
+                  `Total enemies: ${enemyCount === "unlimited" ? "Unlimited" : enemyCount}`,
+                  `Fire rate: ${Math.floor(1000 / dataRef.current.fireRate)} bullets/sec`,
+                  `Bullets fired: ${dataRef.current.fired}`,
+                  `Enemies killed: ${dataRef.current.killed}`,
                   enableTime ? `Time: ${timer.text}` : "Time disabled",
                 ],
                 elements: [],
@@ -127,12 +156,16 @@ export default function TowerDefenseGame({ enableTime }: Props) {
                     variant="default"
                     className="flex w-fit h-fit p-2 bg-blue-400 rounded-md hover:cursor-pointer"
                     onClick={() => {
-                      scoreRef.current = 0;
+                      Object.assign(dataRef.current, {
+                        score: 0,
+                        fired: 0,
+                        killed: 0,
+                      });
                       setRefresh((prev) => prev + 1);
                       setGameOver(false);
                       setTimer({ value: 0, text: stringifyTime(0) });
-                      clearInterval(intervalRef.current!);
-                      intervalRef.current = setInterval(() => {
+                      clearInterval(dataRef.current.interval!);
+                      dataRef.current.interval = setInterval(() => {
                         setTimer((prev) => ({
                           value: prev.value + 1,
                           text: stringifyTime(prev.value + 1),
