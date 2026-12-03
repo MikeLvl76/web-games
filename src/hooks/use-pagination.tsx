@@ -19,7 +19,7 @@ type Pagination<T> = {
 };
 
 export function usePagination<T>(
-  { pageSize, defaultData }: Props<T> = { pageSize: 16 }
+  { pageSize, defaultData }: Props<T> = { pageSize: 16 },
 ): Pagination<T> {
   const [_allData, setAllData] = useState<T[]>(defaultData ?? []);
   const [data, setData] = useState<T[]>([]);
@@ -28,13 +28,13 @@ export function usePagination<T>(
   const totalCount = _allData.length;
 
   const totalPages = useMemo(
-    () => Math.ceil(totalCount / pageSize),
-    [totalCount, pageSize]
+    () => Math.max(1, Math.ceil(totalCount / pageSize)),
+    [totalCount, pageSize],
   );
 
   const skip = useMemo(
     () => (pageNumber - 1) * pageSize,
-    [pageNumber, pageSize]
+    [pageNumber, pageSize],
   );
 
   const paginate = useCallback((_data: T[]) => {
