@@ -1,7 +1,7 @@
 "use client";
 
 import { GameDescription } from "@/lib/utils";
-import { CircleSlash, Heart, HeartPlus } from "lucide-react";
+import { Heart, HeartPlus, ImageIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/tooltip";
 import GameTimeIcon from "./time-icon";
 import GameTypeIcon from "./type-icon";
+import SafeImage from "../safe-image";
 
 type Props = {
   description: GameDescription;
@@ -21,31 +22,24 @@ type Props = {
 export default function Description({ description }: Props) {
   const { name, url, estimatedPlaytime, type, filepath } = description;
   const { content, setContent } = useStorageContext();
-  const [error, setError] = useState(false);
   const [added, setAdded] = useState(content.favoriteGames.includes(name));
 
   return (
     <div className="w-full h-full rounded-full bg-none">
       <Link href={url}>
         <div className="relative w-42 h-42 sm:w-50 sm:h-50 group overflow-hidden">
-          {!error ? (
-            <Image
-              alt={name}
-              src={filepath}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              onError={() => setError(true)}
-              className="object-cover rounded-full"
-            />
-          ) : (
-            <div className="flex flex-col justify-center items-center gap-2 sm:gap-4 bg-slate-200 w-42 h-42 sm:w-50 sm:h-50 rounded-full">
-              <CircleSlash color="#5c5958" className="size-6 sm:size-8" />
-              <span className="text-sm sm:text-md font-medium text-slate-600">
-                Image not found.
-              </span>
-            </div>
-          )}
+          <SafeImage
+            fallbackIcon={ImageIcon}
+            fallbackMessage="Missing image"
+            NextImageProps={{
+              alt: name,
+              src: filepath,
+              fill: true,
+              preload: true,
+              sizes: "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
+              className: "object-cover rounded-full",
+            }}
+          />
           <div
             className="absolute top-0 left-0 w-full flex flex-row items-center justify-between gap-2 -translate-y-full group-hover:translate-y-0
                bg-white/0 text-white p-2 text-center transition-all duration-500"
