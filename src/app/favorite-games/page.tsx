@@ -11,5 +11,9 @@ export default function FavoriteGamesPage() {
     sort: "asc",
   });
 
-  return <GamesDescriptionList descriptions={descriptions} hideMCSMessage />;
+  return (
+    <div className="flex max-w-screen max-h-screen p-2">
+      <GamesDescriptionList descriptions={descriptions} hideMCSMessage />
+    </div>
+  );
 }

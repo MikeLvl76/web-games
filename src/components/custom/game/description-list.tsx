@@ -18,7 +18,7 @@ export default function GamesDescriptionList({
   const pagination = usePagination<GameDescription>();
 
   return (
-    <div className="flex flex-col w-full h-full items-center p-2 gap-4">
+    <div className="flex flex-col w-full h-full items-center p-2 gap-4 sm:gap-8">
       <GameSearchBar
         onSearch={(name, type) => {
           const compareNames = (_name: string) =>
@@ -46,11 +46,11 @@ export default function GamesDescriptionList({
           pagination.paginate(_descriptions);
         }}
       />
-      <ul className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-center gap-2 sm:gap-8">
         {pagination.data.map((description) => (
           <li
             key={description.id}
-            className="flex items-center justify-center rounded-sm w-50 h-50 gap-1 hover:cursor-pointer hover:scale-105 transition duration-400 ease-in-out"
+            className="flex items-center justify-center rounded-sm w-48 h-48 gap-1 hover:cursor-pointer hover:scale-105 transition duration-400 ease-in-out"
           >
             <Description description={description} />
           </li>

@@ -27,7 +27,7 @@ export default function Description({ description }: Props) {
   return (
     <div className="w-full h-full rounded-full bg-none">
       <Link href={url}>
-        <div className="relative w-full h-full group overflow-hidden">
+        <div className="relative w-42 h-42 sm:w-50 sm:h-50 group overflow-hidden">
           {!error ? (
             <Image
               alt={name}
@@ -39,9 +39,9 @@ export default function Description({ description }: Props) {
               className="object-cover rounded-full"
             />
           ) : (
-            <div className="flex flex-col justify-center items-center gap-4 bg-slate-200 w-full h-full rounded-full">
-              <CircleSlash size={32} color="#5c5958" />
-              <span className="text-md font-medium text-slate-600">
+            <div className="flex flex-col justify-center items-center gap-2 sm:gap-4 bg-slate-200 w-42 h-42 sm:w-50 sm:h-50 rounded-full">
+              <CircleSlash color="#5c5958" className="size-6 sm:size-8" />
+              <span className="text-sm sm:text-md font-medium text-slate-600">
                 Image not found.
               </span>
             </div>

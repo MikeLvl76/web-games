@@ -25,7 +25,7 @@ const items: SidebarItem[] = [
 
 export function AppSidebar() {
   return (
-    <Sidebar className="border-none shadow-2xl/50 bg-black/80 fixed z-50">
+    <Sidebar className="border-none shadow-xl/20 bg-slate-200 fixed z-50">
       <SidebarContent className="w-full h-full">
         <SidebarGroup>
           <SidebarGroupContent>
@@ -33,7 +33,7 @@ export function AppSidebar() {
               {items.map((item, i) => (
                 <SidebarMenuItem
                   key={item.title ?? i}
-                  className="flex w-[99%] h-[8vh] items-center hover:bg-black/20 rounded-md p-2"
+                  className="flex w-[99%] h-[8vh] items-center hover:bg-slate-800/20 rounded-md p-2"
                 >
                   <SidebarMenuButton size="lg" asChild>
                     <Link
@@ -41,7 +41,7 @@ export function AppSidebar() {
                       className="flex flex-row items-baseline justify-between"
                     >
                       {item.title && (
-                        <span className="text-sm font-bold text-center text-slate-200">
+                        <span className="text-sm font-bold text-center text-slate-800">
                           {item.title}
                         </span>
                       )}
@@ -55,7 +55,7 @@ export function AppSidebar() {
                         />
                       ) : (
                         <item.icon
-                          color="white"
+                          color="black"
                           className="!size-6"
                         />
                       )}
