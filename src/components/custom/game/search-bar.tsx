@@ -23,8 +23,8 @@ export default function GameSearchBar({ onSearch }: Props) {
   }, [name, type]);
 
   return (
-    <div className="flex flex-row items-center px-2 py-4 gap-8 min-w-6/11 sm:w-1/2 h-12 sm:h-16 bg-slate-300/80 shadow-lg/30 rounded-xl">
-      <div className="flex flex-1 min-w-32 px-2 py-1 border-r-2 border-r-slate-400">
+    <div className="flex flex-row items-center px-2 py-4 gap-8 min-w-6/11 sm:w-1/2 h-12 sm:h-16 bg-slate-300 dark:bg-slate-200 shadow-lg/30 rounded-xl">
+      <div className="flex flex-1 min-w-32 px-2 py-1 border-r-2 border-r-slate-400 dark:border-r-slate-500">
         <input
           type="text"
           placeholder="Search by name..."
@@ -44,7 +44,7 @@ export default function GameSearchBar({ onSearch }: Props) {
           <SelectTrigger className="font-medium text-sm md:text-md lg:text-lg border-none outline-none focus:outline-none hover:cursor-pointer">
             <SelectValue placeholder="..."/>
           </SelectTrigger>
-          <SelectContent className="bg-slate-100 border-none focus:outline-none">
+          <SelectContent className="bg-slate-200 dark:bg-slate-100 border-none focus:outline-none">
             {[
               { value: "None", text: "All" },
               { value: "solo", text: "Solo" },
@@ -54,7 +54,7 @@ export default function GameSearchBar({ onSearch }: Props) {
               <SelectItem
                 key={i}
                 value={value}
-                className="text-sm md:text-md lg:text-lg font-bold hover:cursor-pointer hover:bg-slate-200"
+                className="text-sm md:text-md lg:text-lg font-bold hover:cursor-pointer hover:bg-slate-300"
               >
                 {text}
               </SelectItem>

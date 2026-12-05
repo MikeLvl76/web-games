@@ -8,17 +8,13 @@ import GameSearchBar from "./search-bar";
 
 type Props = {
   descriptions: GameDescription[];
-  hideMCSMessage?: boolean;
 };
 
-export default function GamesDescriptionList({
-  descriptions,
-  hideMCSMessage,
-}: Props) {
+export default function GamesDescriptionList({ descriptions }: Props) {
   const pagination = usePagination<GameDescription>();
 
   return (
-    <div className="flex flex-col w-full h-full items-center p-2 gap-4 sm:gap-8">
+    <div className="flex flex-col w-full h-full items-center p-2 gap-4 sm:gap-8 bg-slate-200 dark:bg-slate-800">
       <GameSearchBar
         onSearch={(name, type) => {
           const compareNames = (_name: string) =>
@@ -50,20 +46,11 @@ export default function GamesDescriptionList({
         {pagination.data.map((description) => (
           <li
             key={description.id}
-            className="flex items-center justify-center rounded-sm w-48 h-48 gap-1 hover:cursor-pointer hover:scale-105 transition duration-400 ease-in-out"
+            className="flex items-center justify-center rounded-full w-48 h-48 hover:shadow-xl/50 hover:cursor-pointer hover:scale-105 transition duration-400 ease-in-out"
           >
             <Description description={description} />
           </li>
         ))}
-        {!hideMCSMessage && (
-          <div className="w-full h-full rounded-md">
-            <div className="flex flex-col justify-center items-center gap-4 w-full h-full">
-              <span className="text-xl font-medium text-slate-600">
-                More coming soon...
-              </span>
-            </div>
-          </div>
-        )}
       </ul>
       <Pagination
         text={`${pagination.pageNumber}/${pagination.totalPages}`}

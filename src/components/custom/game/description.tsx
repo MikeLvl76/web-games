@@ -42,12 +42,12 @@ export default function Description({ description }: Props) {
           />
           <div
             className="absolute top-0 left-0 w-full flex flex-row items-center justify-between gap-2 -translate-y-full group-hover:translate-y-0
-               bg-white/0 text-white p-2 text-center transition-all duration-500"
+               bg-white/0 text-slate-200 p-2 text-center transition-all duration-500"
           >
             <Tooltip>
               <TooltipTrigger>
                 <div className="flex flex-row justify-between items-center p-1 bg-black rounded-2xl">
-                  <p className="text-left text-sm font-medium text-white p-2 w-fit h-fit">
+                  <p className="text-left text-sm font-medium text-slate-200 p-2 w-fit h-fit">
                     {name}
                   </p>
                   {added ? (

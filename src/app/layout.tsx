@@ -6,6 +6,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
 import { HomeIcon } from "lucide-react";
 import Link from "next/link";
+import ThemeSwitch from "@/components/custom/theme-switch";
+import { ThemeProvider } from "@/components/provider/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,25 +37,28 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <StorageProvider>
-          <SidebarProvider defaultOpen={false}>
-            <AppSidebar />
-            <main className="relative flex-1">
-              <div className="fixed hidden sm:top-4 sm:ml-4 z-50 sm:flex sm:flex-col sm:items-center sm:gap-4">
-                <SidebarTrigger className="rounded-full p-2 bg-slate-300/50 shadow-xl/30" />
-                <Link
-                  href="/"
-                  className="rounded-full p-2 bg-blue-400 shadow-xl/30 hover:cursor-pointer"
-                >
-                  <HomeIcon color="white" className="size-5 sm:size-7" />
-                </Link>
-              </div>
-              <div className="overflow-y-auto h-full no-scrollbar">
-                {children}
-              </div>
-            </main>
-          </SidebarProvider>
-        </StorageProvider>
+        <ThemeProvider>
+          <StorageProvider>
+            <SidebarProvider defaultOpen={false}>
+              <AppSidebar />
+              <main className="relative flex-1 bg-slate-200 dark:bg-slate-800">
+                <div className="fixed hidden sm:top-4 sm:ml-4 z-50 sm:flex sm:flex-col sm:items-center sm:gap-4 hover:bg-slate-400/50 hover:dark:bg-slate-300/10 rounded-full p-2 hover:cursor-pointer">
+                  <SidebarTrigger className="rounded-full p-2 bg-red-400 dark:bg-cyan-900 shadow-xl/30" />
+                  <Link
+                    href="/"
+                    className="rounded-full p-2 bg-blue-400 dark:bg-orange-400 shadow-xl/30 hover:cursor-pointer"
+                  >
+                    <HomeIcon className="text-slate-300 size-5 sm:size-7" />
+                  </Link>
+                  <ThemeSwitch />
+                </div>
+                <div className="overflow-y-auto h-full no-scrollbar">
+                  {children}
+                </div>
+              </main>
+            </SidebarProvider>
+          </StorageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

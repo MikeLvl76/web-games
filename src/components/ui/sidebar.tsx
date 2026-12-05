@@ -274,7 +274,7 @@ function SidebarTrigger({
       {...props}
     >
       <ChevronLeftIcon
-        className={`size-6 sm:size-8 transition-transform duration-200 ${
+        className={`text-slate-300 size-6 sm:size-8 transition-transform duration-200 ${
           open ? "rotate-180" : ""
         }`}
       />
