@@ -37,8 +37,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider>
-          <StorageProvider>
+        <StorageProvider>
+          <ThemeProvider>
             <SidebarProvider defaultOpen={false}>
               <AppSidebar />
               <main className="relative flex-1 bg-slate-200 dark:bg-slate-800">
@@ -57,8 +57,8 @@ export default function RootLayout({
                 </div>
               </main>
             </SidebarProvider>
-          </StorageProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </StorageProvider>
       </body>
     </html>
   );

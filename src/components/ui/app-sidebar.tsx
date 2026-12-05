@@ -20,7 +20,6 @@ type SidebarItem = {
 const items: SidebarItem[] = [
   { url: "/", icon: Home },
   { title: "My games", url: "/favorite-games", icon: Heart },
-  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function AppSidebar() {

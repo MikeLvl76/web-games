@@ -7,8 +7,8 @@ import {
   useEffect,
   useState,
 } from "react";
-
-export type Theme = "light" | "dark";
+import { useStorageContext } from "./storage";
+import { Theme } from "@/lib/utils";
 
 type ThemeContextType = {
   theme: Theme;
@@ -35,6 +35,7 @@ type Props = {
 
 export function ThemeProvider({ children }: Props) {
   const [theme, setTheme] = useState<Theme>("light");
+  const { content, setContent } = useStorageContext();
 
   const toggleDarkTheme = () => {
     const html = document.documentElement;
@@ -42,11 +43,11 @@ export function ThemeProvider({ children }: Props) {
     const _theme: Theme = isDark ? "dark" : "light";
 
     setTheme(_theme);
-    localStorage.setItem("theme", _theme);
+    setContent((prev) => ({ ...prev, theme: _theme }));
   };
 
   useEffect(() => {
-    const _theme = localStorage.getItem("theme") as Theme | null;
+    const _theme = content.theme as Theme | null;
     setTheme(_theme || "light");
 
     if (_theme === "dark") {

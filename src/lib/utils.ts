@@ -14,6 +14,8 @@ export type GameDescription = {
   estimatedPlaytime: "short" | "medium" | "long" | "unlimited";
 };
 
+export type Theme = "light" | "dark";
+
 export type DndDefaultDataType = {
   type: string;
   accepts?: string[];
@@ -22,10 +24,12 @@ export type DndDefaultDataType = {
 
 export type StorageData = {
   favoriteGames: string[];
+  theme: Theme;
 };
 
 export const createDefaultData: () => StorageData = () => ({
   favoriteGames: [],
+  theme: "light",
 });
 
 export const getStorageData: () => StorageData | null = () => {
