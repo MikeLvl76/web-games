@@ -13,7 +13,7 @@ export default function FavoriteGamesPage() {
 
   return (
     <div className="flex max-w-screen max-h-screen p-2">
-      <GamesDescriptionList descriptions={descriptions} hideMCSMessage />
+      <GamesDescriptionList descriptions={descriptions} />
     </div>
   );
 }
