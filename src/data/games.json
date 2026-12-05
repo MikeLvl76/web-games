@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Checkers",
+    "url": "checkers",
+    "type": "versus",
+    "estimatedPlaytime": "medium",
+    "filepath": "/images/checkers.png",
+    "id": "checkers-game"
+  },
+  {
+    "name": "Maze",
+    "url": "maze",
+    "type": "solo",
+    "estimatedPlaytime": "long",
+    "filepath": "/images/maze.png",
+    "id": "maze-game"
+  },
+  {
+    "name": "Snake",
+    "url": "snake",
+    "type": "solo",
+    "estimatedPlaytime": "unlimited",
+    "filepath": "/images/snake.png",
+    "id": "snake-game"
+  },
+  {
+    "name": "Klondike",
+    "url": "klondike",
+    "type": "puzzle",
+    "estimatedPlaytime": "short",
+    "filepath": "/images/klondike.png",
+    "id": "klondike-game"
+  },
+  {
+    "name": "Sudoku",
+    "url": "sudoku",
+    "type": "puzzle",
+    "estimatedPlaytime": "medium",
+    "filepath": "/images/sudoku.png",
+    "id": "sudoku-game"
+  },
+  {
+    "name": "Tic-tac-toe",
+    "url": "tic-tac-toe",
+    "type": "versus",
+    "estimatedPlaytime": "short",
+    "filepath": "/images/tic-tac-toe.png",
+    "id": "tic-tac-toe-game"
+  },
+  {
+    "name": "Word-search",
+    "url": "word-search",
+    "type": "puzzle",
+    "estimatedPlaytime": "short",
+    "filepath": "/images/word-search.png",
+    "id": "word-search-game"
+  },
+  {
+    "name": "Four in a Row",
+    "url": "four-in-a-row",
+    "type": "versus",
+    "estimatedPlaytime": "short",
+    "filepath": "/images/four-in-a-row.png",
+    "id": "four-in-a-row-game"
+  },
+  {
+    "name": "Rock, Paper, Scissors",
+    "url": "rock-paper-scissors",
+    "type": "versus",
+    "estimatedPlaytime": "short",
+    "filepath": "/images/rock-paper-scissors.png",
+    "id": "rock-paper-scissors-game"
+  },
+  {
+    "name": "Dino Run",
+    "url": "dino-run",
+    "type": "solo",
+    "estimatedPlaytime": "unlimited",
+    "filepath": "/images/dino-run.png",
+    "id": "dino-run-game"
+  },
+  {
+    "name": "Tower Defense",
+    "url": "tower-defense",
+    "type": "solo",
+    "estimatedPlaytime": "medium",
+    "filepath": "/images/tower-defense.png",
+    "id": "tower-defense-game"
+  }
+]

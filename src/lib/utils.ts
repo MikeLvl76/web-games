@@ -14,10 +14,6 @@ export type GameDescription = {
   estimatedPlaytime: "short" | "medium" | "long" | "unlimited";
 };
 
-export const getFilepath = (filename: string) => {
-  return `/images/${filename}.png`;
-};
-
 export type DndDefaultDataType = {
   type: string;
   accepts?: string[];
