@@ -122,7 +122,6 @@ export default function TowerDefenseGame({ enableTime, enemyCount }: Props) {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Move mouse to aim while shooting."],
                 elements: [],
@@ -131,7 +130,6 @@ export default function TowerDefenseGame({ enableTime, enemyCount }: Props) {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `Score: ${dataRef.current.score}`,
@@ -147,7 +145,6 @@ export default function TowerDefenseGame({ enableTime, enemyCount }: Props) {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

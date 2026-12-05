@@ -128,7 +128,6 @@ export default function WordSearchGame({
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: [
                   "Drag left mouse button over characters to highlight them.",
@@ -139,7 +138,6 @@ export default function WordSearchGame({
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `${words.length} words`,
@@ -154,7 +152,6 @@ export default function WordSearchGame({
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

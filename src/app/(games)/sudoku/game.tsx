@@ -63,7 +63,6 @@ export default function SudokuGame({ enableTime }: Props) {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: [
                   "Left/right mouse button on cell to increase/decrease digit.",
@@ -74,7 +73,6 @@ export default function SudokuGame({ enableTime }: Props) {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `${cells.filter((c) => !c).length} cell(s) remaining`,
@@ -86,7 +84,6 @@ export default function SudokuGame({ enableTime }: Props) {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

@@ -134,7 +134,6 @@ export default function SnakeGame({ enableTime, size }: Props) {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Use ZQSD/Arrows to move."],
                 elements: [],
@@ -143,7 +142,6 @@ export default function SnakeGame({ enableTime, size }: Props) {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `Snake size: ${sizeRef.current}`,
@@ -157,7 +155,6 @@ export default function SnakeGame({ enableTime, size }: Props) {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

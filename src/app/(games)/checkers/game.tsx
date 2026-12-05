@@ -76,7 +76,6 @@ export default function CheckersGame({
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Click on piece and on available tile to move it."],
                 elements: [],
@@ -85,7 +84,6 @@ export default function CheckersGame({
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `${players.p1.currentTurn ? players.p1.name : players.p2.name} turn`,
@@ -112,7 +110,6 @@ export default function CheckersGame({
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

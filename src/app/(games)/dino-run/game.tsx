@@ -143,7 +143,6 @@ export default function DinoRunGame({}: Props) {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Use space bar to jump."],
                 elements: [],
@@ -152,7 +151,6 @@ export default function DinoRunGame({}: Props) {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [`Time: ${timer.text}`],
                 elements: [],
@@ -161,7 +159,6 @@ export default function DinoRunGame({}: Props) {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

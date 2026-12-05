@@ -105,7 +105,6 @@ export default function RockPaperScissorsGame() {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Click on emoji to pick it."],
                 elements: [],
@@ -114,7 +113,6 @@ export default function RockPaperScissorsGame() {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [`Winner: ${result ? result : "/"}`],
                 elements: [],
@@ -123,7 +121,6 @@ export default function RockPaperScissorsGame() {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

@@ -79,26 +79,21 @@ export default function GameMenu({
   onStart,
 }: Props) {
   return (
-    <div className="w-[30vw] sm:w-[40vw] md:w-[50vw] h-[70vh] flex flex-col gap-4 p-4 bg-slate-200 shadow-2xl/50 rounded-md">
-      <div className="w-full flex flex-col items-start p-2">
-        <h1 className="text-xl font-bold text-slate-800">{gameName}</h1>
+    <div className="w-[30vw] sm:w-[40vw] md:w-[50vw] h-[70vh] flex flex-col gap-4 bg-slate-300 dark:bg-slate-200 shadow-2xl/50 rounded-md">
+      <div className="w-full min-h-24 flex flex-col justify-evenly items-start px-4 py-2 bg-red-400 dark:bg-cyan-900 rounded-t-md">
+        <h1 className="text-xl font-bold text-slate-200">{gameName}</h1>
         <div className="flex flex-row justify-start items-center gap-2">
-          <AsteriskIcon size={20} color="#B59410" />
-          <h3 className="text-md text-right text-slate-600 text-pretty break-all">
+          <AsteriskIcon className="size-4 text-yellow-200 dark:text-yellow-400" />
+          <h3 className="text-md text-right text-slate-200 text-pretty break-all">
             {description}
           </h3>
         </div>
-        <Separator className="w-full bg-slate-400 mt-2" />
       </div>
-      <div className="flex flex-row justify-center items-center gap-2 px-2">
-        <p className="text-sm font-bold text-slate-800">Settings</p>
-        <SettingsIcon size={20} color="#636363" />
-      </div>
-      <div className="grid grid-cols-3 w-full">
+      <div className="grid grid-cols-4 w-full">
         {selectors.length > 0 && <Selectors _selectors={selectors} />}
         {inputs.length > 0 && <Inputs _inputs={inputs} />}
       </div>
-      <div className="flex justify-end items-end w-full h-full">
+      <div className="flex justify-end items-end w-full h-full p-2">
         <Button
           variant="secondary"
           className="w-fit h-fit p-2 rounded-md hover:cursor-pointer bg-blue-600 text-slate-100 text-lg self-end"

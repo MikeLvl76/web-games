@@ -68,7 +68,6 @@ export default function FourInARowGame({
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Click on column to insert token."],
                 elements: [],
@@ -77,7 +76,6 @@ export default function FourInARowGame({
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `${players.p1.currentTurn ? players.p1.name : players.p2.name} turn`,
@@ -102,7 +100,6 @@ export default function FourInARowGame({
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

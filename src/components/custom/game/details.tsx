@@ -12,7 +12,6 @@ type Props = {
   sections: {
     title: string;
     icon: LucideIcon;
-    iconProps?: LucideProps;
     content: { infos: string[]; elements: JSX.Element[] };
   }[];
 };
@@ -28,16 +27,14 @@ const Section = memo(
         defaultOpen
         className="w-full"
       >
-        <CollapsibleTrigger className="flex flex-row justify-between items-center w-full bg-slate-300 shadow-2xl/50 rounded-full hover:cursor-pointer p-2">
+        <CollapsibleTrigger className="flex flex-row justify-between items-center w-full bg-red-400 dark:bg-orange-300 shadow-2xl/50 rounded-full hover:cursor-pointer p-2">
           <ChevronDownIcon
-            color="black"
-            size={20}
-            className={`transition-transform duration-300 ${
+            className={`size-5 text-slate-200 dark:text-slate-800 transition-transform duration-300 ${
               isOpen ? "-rotate-180" : "rotate-0"
             }`}
           />
-          <span className="font-bold text-lg">{_section.title}</span>
-          <_section.icon {..._section.iconProps} />
+          <span className="font-bold text-slate-200 dark:text-slate-800 text-lg">{_section.title}</span>
+          <_section.icon className="size-6 fill-slate-200 text-slate-800" />
         </CollapsibleTrigger>
         <CollapsibleContent className="p-1 mt-2">
           {_section.content.infos.length > 0 && (
@@ -45,7 +42,7 @@ const Section = memo(
               {_section.content.infos.map((info, i) => (
                 <span
                   key={i}
-                  className="text-left font-bold text-slate-700 text-wrap break-all"
+                  className="text-left font-bold text-slate-800 dark:text-slate-200 text-wrap break-all"
                 >
                   {info}
                 </span>

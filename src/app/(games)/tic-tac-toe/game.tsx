@@ -35,7 +35,6 @@ export default function TicTacToeGame({ playerSymbol, oppSymbol }: Props) {
             {
               title: "Controls",
               icon: Gamepad2Icon,
-              iconProps: { fill: "black", color: "black" },
               content: {
                 infos: ["Click on empty cell to add symbol."],
                 elements: [],
@@ -44,7 +43,6 @@ export default function TicTacToeGame({ playerSymbol, oppSymbol }: Props) {
             {
               title: "Game infos",
               icon: InfoIcon,
-              iconProps: { fill: "#3A79BA", color: "black" },
               content: {
                 infos: [
                   `${players.p1.currentTurn ? players.p1.name : players.p2.name} turn`,
@@ -64,7 +62,6 @@ export default function TicTacToeGame({ playerSymbol, oppSymbol }: Props) {
             {
               title: "Options",
               icon: SettingsIcon,
-              iconProps: { fill: "#aaaaaa", color: "black" },
               content: {
                 infos: [],
                 elements: [

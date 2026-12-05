@@ -65,7 +65,6 @@ export default function KlondikeGame({ enableTime }: Props) {
               {
                 title: "Controls",
                 icon: Gamepad2Icon,
-                iconProps: { fill: "black", color: "black" },
                 content: {
                   infos: ["Click and hold left mouse button to move card."],
                   elements: [],
@@ -74,7 +73,6 @@ export default function KlondikeGame({ enableTime }: Props) {
               {
                 title: "Game infos",
                 icon: InfoIcon,
-                iconProps: { fill: "#3A79BA", color: "black" },
                 content: {
                   infos: [
                     `${movesCount} moves`,
@@ -87,7 +85,6 @@ export default function KlondikeGame({ enableTime }: Props) {
               {
                 title: "Options",
                 icon: SettingsIcon,
-                iconProps: { fill: "#aaaaaa", color: "black" },
                 content: {
                   infos: [],
                   elements: [
