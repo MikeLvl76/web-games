@@ -1,8 +1,7 @@
 "use client";
 
-import { memo } from "react";
 import { Player, Tile } from "../../../hooks/games/checkers/use-utils";
-import { Crown } from "lucide-react";
+import { CrownIcon } from "lucide-react";
 
 type Props = {
   tiles: Tile[];
@@ -13,37 +12,24 @@ type Props = {
   onClick: (tile: Tile, index: number) => void;
 };
 
-const BoardTile = memo((props: Props) => {
+export default function BoardTile(props: Props) {
   const isSelected = props.selectedIndex === props.currentIndex;
   const canMoveHere =
     props.currentPlayer.nextMove?.indices.includes(props.currentIndex) &&
     props.selectedIndex !== -1 &&
     props.tiles[props.selectedIndex].piece?.color === props.currentPlayer.color;
 
-  const tileBg =
-    (Math.floor(props.currentIndex / 8) + (props.currentIndex % 8)) % 2 === 0
-      ? "bg-amber-200"
-      : "bg-amber-900";
-
-  const tileContentClasses = [
-    "flex",
-    "justify-center",
-    "items-center",
-    "rounded-full",
-    "hover:cursor-pointer",
-    canMoveHere
-      ? "bg-green-500 w-4 h-4"
-      : props.currentTile.piece?.color === "black"
-      ? "bg-black w-12 h-12"
-      : "bg-white w-12 h-12 border-1 border-black",
-    isSelected && !canMoveHere ? "border-4 border-green-400" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
     <span
-      className={`flex w-18 h-18 border-1 border-black font-bold text-2xl text-center justify-center items-center select-none ${tileBg}`}
+      data-tile-color={
+        (Math.floor(props.currentIndex / 8) + (props.currentIndex % 8)) % 2 ===
+        0
+          ? "amber"
+          : "brown"
+      }
+      className="flex w-18 h-18 border-1 border-black font-bold text-2xl text-center justify-center items-center select-none
+              data-[tile-color=amber]:bg-amber-200
+              data-[tile-color=brown]:bg-amber-900"
       key={props.currentIndex}
       onClick={() =>
         canMoveHere || props.currentTile.piece
@@ -52,15 +38,23 @@ const BoardTile = memo((props: Props) => {
       }
     >
       {(canMoveHere || props.currentTile.piece) && (
-        <div className={tileContentClasses}>
+        <div
+          data-movable={canMoveHere}
+          data-piece-color={props.currentTile.piece?.color}
+          data-selected={isSelected && !canMoveHere}
+          className="flex justify-center items-center rounded-full hover:cursor-pointer 
+            data-movable:bg-red-400 data-movable:size-6
+            data-[piece-color=white]:bg-slate-200 data-[piece-color=white]:size-10
+            data-[piece-color=black]:bg-slate-800 data-[piece-color=black]:size-10
+            data-[selected=true]:bg-red-700"
+        >
           {props.currentTile.piece?.type === "dame" && (
-            <Crown size="20" color="yellow" />
+            <CrownIcon className="size-5 text-slate-800 fill-yellow-400" />
           )}
         </div>
       )}
     </span>
   );
-});
-BoardTile.displayName = "BoardTile";
+}
 
 export { BoardTile };
