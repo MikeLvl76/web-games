@@ -53,7 +53,7 @@ export function ThemeProvider({ children }: Props) {
     if (_theme === "dark") {
       document.documentElement.classList.add("dark");
     }
-  }, []);
+  }, [content]);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleDarkTheme }}>

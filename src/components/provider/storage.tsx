@@ -40,17 +40,19 @@ type Props = {
 
 export function StorageProvider({ children }: Props) {
   const [content, setContent] = useState<StorageData>(createDefaultData());
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const data = getStorageData();
+    if (data) {
+      setContent(data);
+    }
 
-    if (!data) return;
-
-    setContent(data);
+    setIsLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (!content) return;
+    if (!isLoaded) return;
 
     setStorageData(content);
   }, [content]);
