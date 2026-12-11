@@ -7,7 +7,7 @@ type Props<T> = {
   defaultData?: T[];
 };
 
-type Pagination<T> = {
+export type Pagination<T> = {
   totalPages: number;
   pageNumber: number;
   paginate: (_data: T[]) => void;

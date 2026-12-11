@@ -2,46 +2,19 @@
 
 import Description from "./description";
 import { GameDescription } from "@/lib/utils";
-import { usePagination } from "@/hooks/use-pagination";
-import Pagination from "../pagination";
+import { Pagination as PaginationType } from "@/hooks/use-pagination";
 import GameSearchBar from "./search-bar";
+import Pagination from "../pagination";
 
 type Props = {
-  descriptions: GameDescription[];
+  pagination: PaginationType<GameDescription>;
+  onSearch: (name: string, type: GameDescription["type"] | undefined) => void;
 };
 
-export default function GamesDescriptionList({ descriptions }: Props) {
-  const pagination = usePagination<GameDescription>();
-
+export default function GamesDescriptionList({ pagination, onSearch }: Props) {
   return (
     <div className="flex flex-col w-full h-full items-center p-2 gap-4 sm:gap-8 bg-slate-200 dark:bg-slate-800">
-      <GameSearchBar
-        onSearch={(name, type) => {
-          const compareNames = (_name: string) =>
-            _name.toLowerCase().startsWith(name.toLowerCase());
-
-          const compareTypes = (_type: GameDescription["type"]) =>
-            _type === type;
-
-          const _descriptions = [];
-
-          if (name.length > 0 && !type) {
-            _descriptions.push(
-              ...descriptions.filter(({ name }) => compareNames(name)),
-            );
-          } else if (type && name.length === 0) {
-            _descriptions.push(
-              ...descriptions.filter(
-                ({ name, type }) => compareNames(name) && compareTypes(type),
-              ),
-            );
-          } else if (name.length === 0 && !type) {
-            _descriptions.push(...descriptions);
-          }
-
-          pagination.paginate(_descriptions);
-        }}
-      />
+      <GameSearchBar onSearch={onSearch} />
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-center gap-2 sm:gap-8">
         {pagination.data.map((description) => (
           <li
