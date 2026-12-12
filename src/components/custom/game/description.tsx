@@ -1,9 +1,8 @@
 "use client";
 
 import { GameDescription } from "@/lib/utils";
-import { Heart, HeartPlus, ImageIcon } from "lucide-react";
+import { HeartIcon, HeartPlusIcon, ImageIcon } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 import { useStorageContext } from "../../provider/storage";
 import {
@@ -23,6 +22,7 @@ export default function Description({ description }: Props) {
   const { name, url, estimatedPlaytime, type, filepath } = description;
   const { content, setContent } = useStorageContext();
   const [added, setAdded] = useState(content.favoriteGames.includes(name));
+  const FavoriteIcon = added ? HeartIcon : HeartPlusIcon;
 
   return (
     <div className="w-full h-full rounded-full bg-none">
@@ -50,44 +50,23 @@ export default function Description({ description }: Props) {
                   <p className="text-left text-sm font-medium text-slate-200 p-2 w-fit h-fit">
                     {name}
                   </p>
-                  {added ? (
-                    <Heart
-                      size={20}
-                      color="white"
-                      fill="white"
-                      className="text-sm font-medium bg-none p-1 w-fit h-fit hover:cursor-pointer"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
+                  <FavoriteIcon
+                    data-added={added}
+                    className="text-sm font-medium bg-none p-1 w-fit h-fit hover:cursor-pointer size-5 text-slate-200 data-[added=true]:fill-slate-200"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
 
-                        setContent((prev) => ({
-                          ...prev,
-                          favoriteGames: prev.favoriteGames.filter(
-                            (_n) => _n !== name,
-                          ),
-                        }));
+                      setContent((prev) => ({
+                        ...prev,
+                        favoriteGames: added
+                          ? prev.favoriteGames.filter((_n) => _n !== name)
+                          : [...prev.favoriteGames, name],
+                      }));
 
-                        setAdded(!added);
-                      }}
-                    />
-                  ) : (
-                    <HeartPlus
-                      size={20}
-                      color="white"
-                      className="text-sm font-medium bg-none p-1 w-fit h-fit hover:cursor-pointer"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-
-                        setContent((prev) => ({
-                          ...prev,
-                          favoriteGames: [...prev.favoriteGames, name],
-                        }));
-
-                        setAdded(!added);
-                      }}
-                    />
-                  )}
+                      setAdded(!added);
+                    }}
+                  />
                 </div>
               </TooltipTrigger>
               <TooltipContent className="bg-black">
